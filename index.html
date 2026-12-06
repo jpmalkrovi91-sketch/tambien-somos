@@ -29,11 +29,15 @@
   }
   .nav-in {
     max-width: 760px; margin: 0 auto; padding: 10px 20px;
-    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
-  .nav-in .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); font-weight: bold; letter-spacing: 0.04em; }
+  .nav-in .marca { display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: var(--tinta); font-weight: bold; letter-spacing: 0.04em; }
   .nav-in .marca img { height: 34px; width: auto; }
-  .nav-in .links { display: flex; gap: 16px; flex-wrap: wrap; margin-left: auto; }
+  .nav-in .links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .burger {
+    display: none; background: none; border: none; cursor: pointer;
+    color: var(--tinta); font-size: 26px; line-height: 1; padding: 6px 10px;
+  }
   .nav-in .links a { color: var(--tinta); text-decoration: none; font-size: 15.5px; }
   .nav-in .links a:hover { color: var(--rojo); text-decoration: underline; }
   main { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
@@ -66,10 +70,20 @@
     margin-top: 44px; padding: 22px 20px 30px;
   }
   .foot-in { max-width: 760px; margin: 0 auto; font-size: 15.5px; color: #55536b; }
+  @media (max-width: 720px) {
+    .nav-in { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+    .nav-in .marca { justify-content: flex-start; }
+    .burger { display: block; }
+    .nav-in .links {
+      display: none; flex-basis: 100%; flex-direction: column;
+      align-items: center; gap: 4px; padding: 8px 0 6px;
+    }
+    .nav-in .links.abierto { display: flex; }
+    .nav-in .links a { padding: 6px 0; }
+  }
   @media (max-width: 560px) {
     body { font-size: 17px; }
     h1 { font-size: 32px; }
-    .nav-in .links { margin-left: 0; }
   }
 </style>
 </head>
@@ -77,7 +91,8 @@
 <nav>
   <div class="nav-in">
     <a class="marca" href="#inicio"><img src="logo-tambien-somos.png" alt="Logotipo de También Somos">También Somos</a>
-    <div class="links">
+    <button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-links">☰</button>
+    <div class="links" id="menu-links">
       <a href="#agora">Ágora</a>
       <a href="#manifiesto">El manifiesto</a>
       <a href="#que-es">Qué es / qué no es</a>
@@ -216,5 +231,24 @@
 <footer>
   <div class="foot-in">También Somos — Por las mentes que piensan diferente. Un movimiento de ideas y de comunidad, sin fines de lucro.</div>
 </footer>
+<script>
+  (function () {
+    var boton = document.querySelector(".burger");
+    var menu = document.getElementById("menu-links");
+    if (!boton || !menu) return;
+    boton.addEventListener("click", function () {
+      var abierto = menu.classList.toggle("abierto");
+      boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+      boton.textContent = abierto ? "✕" : "☰";
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("abierto");
+        boton.setAttribute("aria-expanded", "false");
+        boton.textContent = "☰";
+      }
+    });
+  })();
+</script>
 </body>
 </html>
