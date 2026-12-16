@@ -41,7 +41,9 @@
     --linea: #ddd3bf;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
+  a { overflow-wrap: anywhere; }
   body {
     margin: 0; background: var(--papel); color: var(--tinta);
     font-family: Georgia, "Times New Roman", serif;
